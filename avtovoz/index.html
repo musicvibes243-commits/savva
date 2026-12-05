@@ -22,7 +22,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
-<script src="config.js"></script>
 <style>
 :root{
   /* Matter — платный шрифт; Inter (с кириллицей) — задокументированная замена */
@@ -416,7 +415,6 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
 
 <!-- NAV -->
 <header class="nav" id="nav">
-  <div class="ann hidden" id="ann" role="status"><div class="wrap"><span id="annText"></span><button type="button" id="annClose" aria-label="Скрыть объявление">✕</button></div></div>
   <div class="wrap nav__in">
     <a href="#top" class="logo" aria-label="Автовоз-312 — на главную">
       <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -429,16 +427,11 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
     <nav class="nav__links" aria-label="Основная навигация">
       <a href="#about">О компании</a>
       <a href="#routes">Маршруты</a>
-      <a href="#cars">Авто в наличии</a>
       <a href="#fleet">Автопарк</a>
       <a href="#guarantees">Гарантии</a>
       <a href="#contact">Контакты</a>
     </nav>
     <div class="nav__right">
-    <a href="admin/" class="nav-cab" aria-label="Кабинет">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 14c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3"/></svg>
-      <span>Кабинет</span>
-    </a>
     <a href="tel:+996777777737" class="btn btn--sm" aria-label="Позвонить: +996 777 777 737">
       <span>+996 777 777 737</span>
       <svg width="10" height="10"><use href="#arr"/></svg>
@@ -591,65 +584,6 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
     </div>
   </div>
 </section>
-
-<!-- PRICE LIST -->
-<section class="sec hidden" id="prices" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">Прайс‑лист</span>
-      <h2 class="h-lg">Цены на перевозку</h2>
-      <p class="lead">Цены указаны «от» — точную стоимость рассчитаем под ваш автомобиль.</p>
-    </div>
-    <table class="price-tbl">
-      <thead><tr><th>Маршрут</th><th>Срок</th><th>Цена</th><th></th></tr></thead>
-      <tbody id="priceRows"></tbody>
-    </table>
-    <p class="price-foot">Пакет Drive и договор на перевозку входят в стоимость.</p>
-  </div>
-</section>
-
-<!-- CARS IN STOCK -->
-<section class="sec" id="cars" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label rv">Авто в наличии</span>
-      <h2 class="h-lg split" data-split>Автомобили в&nbsp;продаже</h2>
-      <p class="lead rv" data-d="1">Наличие обновляется каждый день. Нажмите на машину, чтобы посмотреть фото и характеристики.</p>
-    </div>
-    <div class="cars-filter rv" id="carsFilter"></div>
-    <div class="cars-grid" id="carsGrid"></div>
-    <div class="cars-empty hidden" id="carsEmpty">
-      <span class="label">Скоро</span>
-      <p>Здесь появятся автомобили в наличии. А пока уточните наличие и цены по телефону или в WhatsApp.</p>
-      <a href="https://wa.me/996777777737" class="btn" target="_blank" rel="noopener">Написать в WhatsApp <svg width="12" height="12"><use href="#arr"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<div class="cm" id="carModal" role="dialog" aria-modal="true" aria-label="Автомобиль">
-  <div class="cm__box">
-    <div class="cm__gal">
-      <div class="cm__main">
-        <img id="cmImg" alt="">
-        <button class="cm__nav prev" id="cmPrev" aria-label="Предыдущее фото">‹</button>
-        <button class="cm__nav next" id="cmNext" aria-label="Следующее фото">›</button>
-      </div>
-      <div class="cm__thumbs" id="cmThumbs"></div>
-    </div>
-    <div class="cm__info">
-      <button class="cm__close" id="cmClose" aria-label="Закрыть">✕</button>
-      <span class="label" id="cmStatus"></span>
-      <h3 class="h-md" id="cmTitle"></h3>
-      <div class="ucar__price" id="cmPrice"></div>
-      <div class="cm__specs" id="cmSpecs"></div>
-      <p class="cm__desc" id="cmDesc"></p>
-      <div class="cm__btns">
-        <a class="btn" id="cmWa" target="_blank" rel="noopener">Узнать в WhatsApp <svg width="12" height="12"><use href="#arr"/></svg></a>
-        <a class="btn btn--ghost" href="tel:+996777777737">Позвонить</a>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- KINETIC -->
 <section class="kinetic" aria-label="Москва, Бишкек, Ош">
@@ -817,7 +751,7 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
         <p style="margin-top:20px;max-width:360px">Перевозка автомобилей автовозами по Кыргызстану, России, Беларуси и ближнему зарубежью — более 10 лет.</p>
       </div>
       <div><span class="label">Направления</span><ul id="footRoutes"><li>Бишкек → Москва</li><li>Бишкек → Санкт‑Петербург</li><li>Бишкек → Минск</li><li>Бишкек → Ош → Манас</li></ul></div>
-      <div><span class="label">Разделы</span><ul><li><a href="#about">О компании</a></li><li><a href="#cars">Авто в наличии</a></li><li><a href="#fleet">Автопарк</a></li><li><a href="#guarantees">Гарантии</a></li><li><a href="#tasks">Наши задачи</a></li><li><a href="admin/">Кабинет</a></li></ul></div>
+      <div><span class="label">Разделы</span><ul><li><a href="#about">О компании</a></li><li><a href="#fleet">Автопарк</a></li><li><a href="#guarantees">Гарантии</a></li><li><a href="#tasks">Наши задачи</a></li></ul></div>
       <div><span class="label">Контакты</span><ul id="footContacts"><li><a href="tel:+996777777737">+996 777 777 737</a></li><li><a href="https://wa.me/996777777737" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:damka-1984@mail.ru">damka-1984@mail.ru</a></li></ul></div>
     </div>
     <div class="foot__big" aria-hidden="true">Автовоз‑312</div>
@@ -1115,193 +1049,6 @@ function whenVisible(c, cb) { new IntersectionObserver(([e]) => cb(e.isIntersect
     nx.classList.remove('off'); void nx.offsetWidth; nx.classList.add('on');
     setTimeout(() => cur.classList.remove('off'), 800);
   }, 2400);
-})();
-
-/* ---------- settings from the cabinet: routes & prices, contacts, announcement ---------- */
-(function siteSettings() {
-  const API = window.AVTOVOZ_API;
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const CUR = { USD: '$', RUB: '₽', KGS: 'сом' };
-  const digits = v => String(v || '').replace(/\D/g, '');
-  const OLD_PHONE = '+996 777 777 737', OLD_MAIL = 'damka-1984@mail.ru';
-  const arrow = '<svg width="10" height="10"><use href="#arr"/></svg>';
-  let wa = '996777777737';
-  const waLink = text => 'https://wa.me/' + wa + (text ? '?text=' + encodeURIComponent(text) : '');
-
-  function applyContacts(c) {
-    if (!c) return;
-    if (c.phone) {
-      const tel = 'tel:+' + digits(c.phone);
-      $$('a[href^="tel:"]').forEach(a => {
-        a.href = tel;
-        if (a.getAttribute('aria-label')) a.setAttribute('aria-label', 'Позвонить: ' + c.phone);
-        a.querySelectorAll('*').forEach(n => { if (n.children.length === 0 && n.textContent.trim() === OLD_PHONE) n.textContent = c.phone; });
-        if (a.children.length === 0 && a.textContent.trim() === OLD_PHONE) a.textContent = c.phone;
-      });
-    }
-    if (c.whatsapp) {
-      wa = digits(c.whatsapp); window.AVTOVOZ_WA = wa;
-      $$('a[href*="wa.me/"]').forEach(a => { a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + wa); });
-    }
-    $$('a[href^="mailto:"]').forEach(a => {
-      if (!c.email) { if (a.closest('li')) a.closest('li').remove(); else a.remove(); return; }
-      a.href = 'mailto:' + c.email; if (a.textContent.trim() === OLD_MAIL) a.textContent = c.email;
-    });
-    // extra contacts, Telegram, Instagram
-    const items = [];
-    (c.extra || []).forEach(x => items.push({ label: [x.role, x.name].filter(Boolean).join(' · '), text: x.phone || x.name, href: x.phone ? 'tel:+' + digits(x.phone) : '' }));
-    if (c.telegram) items.push({ label: 'Telegram', text: '@' + c.telegram, href: 'https://t.me/' + encodeURIComponent(c.telegram), ext: true });
-    if (c.instagram) items.push({ label: 'Instagram', text: '@' + c.instagram, href: 'https://instagram.com/' + encodeURIComponent(c.instagram), ext: true });
-    const box = $('#ctaExtra'), foot = $('#footContacts');
-    if (items.length) {
-      box.innerHTML = items.map(it => `<div><b>${esc(it.label)}</b>${it.href ? `<a href="${esc(it.href)}"${it.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(it.text)}</a>` : `<span>${esc(it.text)}</span>`}</div>`).join('');
-      box.classList.remove('hidden');
-      items.forEach(it => {
-        const li = document.createElement('li');
-        li.innerHTML = it.href ? `<a href="${esc(it.href)}"${it.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(it.label)}: ${esc(it.text)}</a>` : `${esc(it.label)}: ${esc(it.text)}`;
-        foot.appendChild(li);
-      });
-    }
-  }
-
-  const priceText = r => r.price != null ? 'от ' + r.price.toLocaleString('ru-RU') + ' ' + CUR[r.currency] : '';
-  const daysText = r => r.days ? (/[а-яa-z]/i.test(r.days) ? r.days : r.days + ' дн.') : '';
-
-  function applyRoutes(list) {
-    const routes = (list || []).filter(r => r.visible);
-    if (!routes.length) return;
-    // cards
-    const rows = $('#routeRows');
-    rows.innerHTML = routes.map((r, i) => `
-        <a href="#contact" class="row rv is-in"${i ? ` data-d="${Math.min(i, 4)}"` : ''}>
-          <div class="row__top">
-            <h3 class="h-md">${esc(r.from)} → ${esc(r.to)}</h3>
-            <span class="arrow-btn" aria-hidden="true">${arrow}</span>
-          </div>
-          <p>${esc(r.note || 'Перевозка автомобилей на многоярусном автовозе.')}</p>
-          <span class="label label--xs">${[daysText(r) && 'Срок ' + daysText(r), priceText(r) || 'Цена по запросу'].filter(Boolean).map(esc).join(' · ')}</span>
-        </a>`).join('');
-    $$('.row', rows).forEach(r => r.addEventListener('pointermove', e => {
-      const b = r.getBoundingClientRect(); r.style.setProperty('--mx', e.clientX - b.left + 'px'); r.style.setProperty('--my', e.clientY - b.top + 'px');
-    }));
-    // footer
-    $('#footRoutes').innerHTML = routes.map(r => `<li>${esc(r.from)} → ${esc(r.to)}</li>`).join('');
-    // price list — only when at least one price is set
-    if (routes.some(r => r.price != null)) {
-      $('#priceRows').innerHTML = routes.map(r => `
-        <tr>
-          <td class="r">${esc(r.from)} → ${esc(r.to)}${r.note ? `<span class="n">${esc(r.note)}</span>` : ''}</td>
-          <td class="d">${esc(daysText(r) || '—')}</td>
-          <td class="p ${r.price == null ? 'q' : ''}">${esc(priceText(r) || 'по запросу')}</td>
-          <td class="a"><a class="btn btn--sm" target="_blank" rel="noopener" href="${esc(waLink(`Здравствуйте! Хочу рассчитать перевозку ${r.from} → ${r.to} (сайт avtovoz312.ru)`))}">Уточнить ${arrow}</a></td>
-        </tr>`).join('');
-      $('#prices').classList.remove('hidden');
-    }
-  }
-
-  function applyAnnouncement(a) {
-    if (!a || !a.enabled || !a.text) return;
-    let closed = null; try { closed = sessionStorage.getItem('avtovoz_ann_closed'); } catch {}
-    if (closed === a.text) return;
-    $('#annText').textContent = a.text;
-    $('#ann').classList.remove('hidden');
-    $('#annClose').onclick = () => { $('#ann').classList.add('hidden'); try { sessionStorage.setItem('avtovoz_ann_closed', a.text); } catch {} };
-  }
-
-  fetch(API + '/api/site').then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => { applyContacts(d.contacts); applyRoutes(d.routes); applyAnnouncement(d.announcement); })
-    .catch(() => {}); // нет связи с сервером — остаётся то, что написано на странице
-})();
-
-/* ---------- cars in stock ---------- */
-(function carsInStock() {
-  const API = window.AVTOVOZ_API, grid = $('#carsGrid'), empty = $('#carsEmpty'), filter = $('#carsFilter');
-  const STATUS = { in_stock: 'В наличии', on_way: 'В пути', reserved: 'Забронирован', sold: 'Продан' };
-  const CUR = { USD: '$', RUB: '₽', KGS: 'сом' };
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const price = c => c.price ? c.price.toLocaleString('ru-RU') + ' ' + CUR[c.currency] : 'Цена по запросу';
-  const photo = n => API + '/photos/' + encodeURIComponent(n);
-  let cars = [], country = 'Все';
-
-  function showEmpty() { grid.innerHTML = ''; filter.innerHTML = ''; empty.classList.remove('hidden'); }
-
-  function render() {
-    const list = country === 'Все' ? cars : cars.filter(c => c.country === country);
-    grid.innerHTML = list.map(c => `
-      <button class="ucar ${c.status === 'sold' ? 'is-sold' : ''}" data-id="${esc(c.id)}">
-        <div class="ucar__img">
-          ${c.photos && c.photos[0] ? `<img src="${photo(c.photos[0])}" alt="${esc(c.brand + ' ' + c.model)}" loading="lazy">` : '<div class="noimg label">Фото скоро</div>'}
-          <span class="ucar__st ${c.status === 'sold' ? 'sold' : ''}">${STATUS[c.status] || ''}</span>
-          ${c.photos && c.photos.length > 1 ? `<span class="ucar__n">${c.photos.length} фото</span>` : ''}
-        </div>
-        <div class="ucar__body">
-          <div class="ucar__title">${esc(c.brand)} ${esc(c.model)}${c.year ? ', ' + c.year : ''}</div>
-          <div class="ucar__price">${price(c)}</div>
-          <div class="ucar__specs">${[c.mileage != null ? c.mileage.toLocaleString('ru-RU') + ' км' : '', c.engine, c.transmission, c.drive && c.drive + ' привод', c.location]
-            .filter(Boolean).map(v => `<span>${esc(v)}</span>`).join('')}</div>
-        </div>
-      </button>`).join('');
-  }
-
-  function renderFilter() {
-    const countries = [...new Set(cars.map(c => c.country).filter(Boolean))];
-    filter.innerHTML = countries.length > 1
-      ? ['Все', ...countries].map(c => `<button class="chip ${c === country ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')
-      : '';
-  }
-  filter.addEventListener('click', e => {
-    const b = e.target.closest('[data-c]'); if (!b) return;
-    country = b.dataset.c; renderFilter(); render();
-  });
-
-  // modal
-  const modal = $('#carModal'); let cur = null, idx = 0;
-  function showPhoto(i) {
-    if (!cur.photos.length) { $('#cmImg').removeAttribute('src'); return; }
-    idx = (i + cur.photos.length) % cur.photos.length;
-    $('#cmImg').src = photo(cur.photos[idx]);
-    $$('#cmThumbs img').forEach((t, k) => t.classList.toggle('on', k === idx));
-  }
-  function open(c) {
-    cur = c;
-    $('#cmStatus').textContent = STATUS[c.status] || '';
-    $('#cmTitle').textContent = `${c.brand} ${c.model}${c.year ? ', ' + c.year : ''}`;
-    $('#cmPrice').textContent = price(c);
-    const specs = [['Год', c.year], ['Пробег', c.mileage != null ? c.mileage.toLocaleString('ru-RU') + ' км' : ''], ['Двигатель', c.engine], ['Топливо', c.fuel],
-      ['Коробка', c.transmission], ['Привод', c.drive], ['Страна', c.country], ['Цвет', c.color], ['Где находится', c.location]].filter(r => r[1]);
-    $('#cmSpecs').innerHTML = specs.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
-    $('#cmDesc').textContent = c.description || '';
-    $('#cmThumbs').innerHTML = (c.photos || []).map((n, k) => `<img src="${photo(n)}" data-k="${k}" alt="">`).join('');
-    const many = (c.photos || []).length > 1;
-    $('#cmPrev').style.display = $('#cmNext').style.display = many ? '' : 'none';
-    $('#cmThumbs').style.display = many ? '' : 'none';
-    $('#cmWa').href = 'https://wa.me/' + (window.AVTOVOZ_WA || '996777777737') + '?text=' + encodeURIComponent(`Здравствуйте! Интересует ${c.brand} ${c.model}${c.year ? ' ' + c.year : ''} (${price(c)}) с сайта avtovoz312.ru`);
-    showPhoto(0);
-    modal.classList.add('open'); document.body.style.overflow = 'hidden';
-  }
-  function close() { modal.classList.remove('open'); document.body.style.overflow = ''; }
-  grid.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) open(cars.find(c => c.id === b.dataset.id)); });
-  $('#cmClose').onclick = close;
-  modal.addEventListener('click', e => { if (e.target === modal) close(); });
-  $('#cmPrev').onclick = () => showPhoto(idx - 1);
-  $('#cmNext').onclick = () => showPhoto(idx + 1);
-  $('#cmThumbs').addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (t) showPhoto(+t.dataset.k); });
-  addEventListener('keydown', e => {
-    if (!modal.classList.contains('open')) return;
-    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') showPhoto(idx - 1); if (e.key === 'ArrowRight') showPhoto(idx + 1);
-  });
-  let sx = null;
-  $('#cmImg').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-  $('#cmImg').addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) showPhoto(idx + (dx < 0 ? 1 : -1)); sx = null; });
-
-  fetch(API + '/api/cars').then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => {
-      // сначала в наличии / в пути / бронь, проданные — в конце
-      cars = (d.cars || []).sort((a, b) => (a.status === 'sold') - (b.status === 'sold'));
-      if (!cars.length) return showEmpty();
-      empty.classList.add('hidden'); renderFilter(); render();
-    })
-    .catch(showEmpty);
 })();
 
 /* ---------- truck: wheels + cars ---------- */
