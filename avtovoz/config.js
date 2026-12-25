@@ -1,6 +1,9 @@
-// Данные сайта берутся из Google Таблицы владельца.
-// SHEET_ID — длинный код из ссылки на таблицу:
-// https://docs.google.com/spreadsheets/d/<ВОТ ЭТОТ КОД>/edit
-// Таблица должна быть открыта «всем, у кого есть ссылка» (только просмотр).
-// Пока код пустой, сайт показывает то, что написано на странице.
+// Откуда сайт берёт данные.
+// 1) Кабинет в Яндекс Облаке: ссылка на функцию (https://functions.yandexcloud.net/...).
+// 2) Если ссылки нет — Google Таблица (SHEET_ID — код из ссылки на таблицу).
+window.AVTOVOZ_FN = '';
+window.AVTOVOZ_BUCKET = 'dst-logistic-avtovoz312';
 window.SHEET_ID = '1bBXC9U9NoVz2Czurn9cXSeYaT7gl6aFpcwMBBvHPOsQ';
+
+window.AVTOVOZ_URL = p => window.AVTOVOZ_FN + '?path=' + encodeURIComponent(p);
+window.AVTOVOZ_PHOTO = n => /^https?:/.test(n) ? n : 'https://storage.yandexcloud.net/' + window.AVTOVOZ_BUCKET + '/photos/' + encodeURIComponent(n);

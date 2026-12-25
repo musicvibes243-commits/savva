@@ -463,6 +463,10 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
       <a href="#contact">Контакты</a>
     </nav>
     <div class="nav__right">
+    <a href="admin/" class="nav-cab" aria-label="Кабинет">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 14c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3"/></svg>
+      <span>Кабинет</span>
+    </a>
     <a href="tel:+996777777737" class="btn btn--sm" aria-label="Позвонить: +996 777 777 737">
       <span>+996 777 777 737</span>
       <svg width="10" height="10"><use href="#arr"/></svg>
@@ -1219,10 +1223,17 @@ function whenVisible(c, cb) { new IntersectionObserver(([e]) => cb(e.isIntersect
       announcement: { enabled: yes(pick(a, 'Показывать')) && !!pick(a, 'Текст'), text: pick(a, 'Текст') }
     };
   });
+
+  // кабинет в Яндекс Облаке — если подключён, данные берутся оттуда
+  if (window.AVTOVOZ_FN) {
+    const get = p => fetch(window.AVTOVOZ_URL(p)).then(r => r.ok ? r.json() : Promise.reject(r.status));
+    window.loadSite = () => get('/api/site');
+    window.loadCars = () => get('/api/cars').then(d => (d.cars || []).map(c => ({ ...c, photos: (c.photos || []).map(window.AVTOVOZ_PHOTO) })));
+  }
 })();
 
+if (!window.AVTOVOZ_FN) $$('a[href="admin/"]').forEach(a => a.style.display = 'none');
 (function siteSettings() {
-  const API = window.AVTOVOZ_API;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const CUR = { USD: '$', RUB: '₽', KGS: 'сом' };
   const digits = v => String(v || '').replace(/\D/g, '');
@@ -1319,7 +1330,7 @@ function whenVisible(c, cb) { new IntersectionObserver(([e]) => cb(e.isIntersect
 
 /* ---------- cars in stock ---------- */
 (function carsInStock() {
-  const API = window.AVTOVOZ_API, grid = $('#carsGrid'), empty = $('#carsEmpty'), filter = $('#carsFilter');
+  const grid = $('#carsGrid'), empty = $('#carsEmpty'), filter = $('#carsFilter');
   const STATUS = { in_stock: 'В наличии', on_way: 'В пути', reserved: 'Забронирован', sold: 'Продан' };
   const CUR = { USD: '$', RUB: '₽', KGS: 'сом' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
