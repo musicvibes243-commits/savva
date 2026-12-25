@@ -463,10 +463,6 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
       <a href="#contact">Контакты</a>
     </nav>
     <div class="nav__right">
-    <a href="admin/" class="nav-cab" aria-label="Кабинет">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 14c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3"/></svg>
-      <span>Кабинет</span>
-    </a>
     <a href="tel:+996777777737" class="btn btn--sm" aria-label="Позвонить: +996 777 777 737">
       <span>+996 777 777 737</span>
       <svg width="10" height="10"><use href="#arr"/></svg>
@@ -868,7 +864,7 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
         <p style="margin-top:20px;max-width:360px">Перевозка автомобилей автовозами по Кыргызстану, России, Беларуси и ближнему зарубежью — более 10 лет.</p>
       </div>
       <div><span class="label">Направления</span><ul id="footRoutes"><li>Бишкек → Москва</li><li>Бишкек → Санкт‑Петербург</li><li>Бишкек → Минск</li><li>Бишкек → Ош → Манас</li></ul></div>
-      <div><span class="label">Разделы</span><ul><li><a href="#about">О компании</a></li><li><a href="#cars">Авто в наличии</a></li><li><a href="#fleet">Автопарк</a></li><li><a href="#guarantees">Гарантии</a></li><li><a href="#tasks">Наши задачи</a></li><li><a href="admin/">Кабинет</a></li></ul></div>
+      <div><span class="label">Разделы</span><ul><li><a href="#about">О компании</a></li><li><a href="#cars">Авто в наличии</a></li><li><a href="#fleet">Автопарк</a></li><li><a href="#guarantees">Гарантии</a></li><li><a href="#tasks">Наши задачи</a></li></ul></div>
       <div><span class="label">Контакты</span><ul id="footContacts"><li><a href="tel:+996777777737">+996 777 777 737 — Дамира</a></li><li><a href="tel:+996777777757">+996 777 777 757 — Тилек</a></li><li><a href="https://wa.me/996777777737" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:damka-1984@mail.ru">damka-1984@mail.ru</a></li><li><a href="https://t.me/+996777777737" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://instagram.com/moskva_kyrgyzstan_avtovoz" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://yandex.ru/maps/?text=%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C%20%D0%A2%D0%9B%D0%A6%20%D0%9A%D0%B0%D1%80%D0%B0%D0%B2%D0%B0%D0%BD%2C%20%D0%91%D0%B8%D1%80%D0%B8%D0%BC%D0%B4%D0%B8%D0%BA%20%D0%9A%D1%83%D1%82%202-%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2018/5" target="_blank" rel="noopener">Офис: г. Бишкек, Свердловский район, автомагистраль ЭМ‑07 (северная объездная дорога), ТЛЦ «Караван», Биримдик Кут, 2‑я улица, 18/5, 720005</a></li><li><a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC.%20%D0%90%D0%BD%D0%BD%D0%B8%D0%BD%D0%BE%2C%20%D0%92%D0%B0%D1%80%D1%88%D0%B0%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%20170%D0%93%2C%20%D1%81%D1%82%D1%80.%2029" target="_blank" rel="noopener">Стоянка: Москва, м. Аннино, Варшавское шоссе 170Г, стр. 29</a></li><li><a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20107" target="_blank" rel="noopener">Офис: Санкт‑Петербург, м. Купчино, Витебский проспект, 107</a></li></ul></div>
     </div>
     <div class="foot__big" aria-hidden="true">DST‑Logistic</div>
@@ -1169,6 +1165,62 @@ function whenVisible(c, cb) { new IntersectionObserver(([e]) => cb(e.isIntersect
 })();
 
 /* ---------- settings from the cabinet: routes & prices, contacts, announcement ---------- */
+/* ---------- data from Google Sheet ---------- */
+(function sheetData() {
+  const ID = (window.SHEET_ID || '').trim();
+  const csv = t => { const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < t.length; i++) { const ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true; else if (ch === ',') { row.push(f); f = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += ch; }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows; };
+  const norm = v => String(v || '').trim().toLowerCase().replace(/ё/g, 'е');
+  const tab = name => !ID ? Promise.reject('no sheet') :
+    fetch(`https://docs.google.com/spreadsheets/d/${ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}`, { cache: 'no-store' })
+      .then(r => r.ok ? r.text() : Promise.reject(r.status))
+      .then(t => { const [h, ...rest] = csv(t); const keys = (h || []).map(norm);
+        return rest.map(r => Object.fromEntries(keys.map((k, i) => [k, String(r[i] ?? '').trim()]))).filter(o => Object.values(o).some(Boolean)); });
+  const pick = (o, ...names) => { for (const n of names) { const v = o[norm(n)]; if (v) return v; } return ''; };
+  const num = v => { const d = String(v || '').replace(/[^\d.,]/g, '').replace(',', '.'); return d ? Math.round(parseFloat(d)) : null; };
+  const cur = v => { v = norm(v); return /руб|₽|rub/.test(v) ? 'RUB' : /сом|kgs/.test(v) ? 'KGS' : 'USD'; };
+  const yes = v => !/^(нет|no|скрыть|0|-)$/.test(norm(v));
+  const STATUS = { 'в наличии': 'in_stock', 'в пути': 'on_way', 'забронирован': 'reserved', 'бронь': 'reserved', 'продан': 'sold' };
+  const photoUrl = u => { const m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/);
+    return m && /google\./.test(u) ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600` : u; };
+
+  window.loadCars = () => tab('Машины').then(rows => rows.map((r, i) => ({
+    id: 'c' + i,
+    brand: pick(r, 'Марка'), model: pick(r, 'Модель'), year: num(pick(r, 'Год')),
+    price: num(pick(r, 'Цена')), currency: cur(pick(r, 'Валюта')),
+    status: STATUS[norm(pick(r, 'Статус'))] || 'in_stock',
+    mileage: num(pick(r, 'Пробег')), engine: pick(r, 'Двигатель'), fuel: pick(r, 'Топливо'),
+    transmission: pick(r, 'Коробка'), drive: pick(r, 'Привод'), country: pick(r, 'Страна'),
+    color: pick(r, 'Цвет'), location: pick(r, 'Где находится', 'Город'), description: pick(r, 'Описание'),
+    photos: pick(r, 'Фото', 'Фото (ссылки)').split(/[\s,;]+/).filter(x => /^https?:\/\//.test(x)).map(photoUrl)
+  })).filter(c => c.brand || c.model));
+
+  window.loadSite = () => Promise.all([
+    tab('Маршруты').catch(() => []), tab('Контакты').catch(() => []), tab('Объявление').catch(() => [])
+  ]).then(([routes, contacts, ann]) => {
+    const kv = {}; const extra = [];
+    contacts.forEach(r => { const k = norm(pick(r, 'Что', 'Поле', 'Название')), v = pick(r, 'Значение', 'Контакт');
+      if (!k || !v) return;
+      if (/доп|еще|ещё|менеджер/.test(k)) { const m = v.match(/^(.*?)[\s—–:-]*(\+?[\d\s()-]{7,})$/); extra.push(m ? { name: m[1].trim(), phone: m[2].trim() } : { name: v }); }
+      else kv[k] = v; });
+    const at = v => String(v || '').replace(/^.*(instagram\.com|t\.me)\//, '').replace(/^@/, '').replace(/\/$/, '');
+    const a = ann[0] || {};
+    return {
+      routes: routes.map(r => ({ from: pick(r, 'Откуда'), to: pick(r, 'Куда'), price: num(pick(r, 'Цена от', 'Цена')), currency: cur(pick(r, 'Валюта')),
+        days: pick(r, 'Срок'), note: pick(r, 'Описание'), visible: yes(pick(r, 'Показывать')) })).filter(r => r.from && r.to),
+      contacts: { phone: kv['телефон'] || '', whatsapp: kv['whatsapp'] || kv['ватсап'] || '', email: kv['почта'] || kv['email'] || '',
+        telegram: at(kv['telegram'] || kv['телеграм']), instagram: at(kv['instagram'] || kv['инстаграм']), extra },
+      announcement: { enabled: yes(pick(a, 'Показывать')) && !!pick(a, 'Текст'), text: pick(a, 'Текст') }
+    };
+  });
+})();
+
 (function siteSettings() {
   const API = window.AVTOVOZ_API;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -1195,7 +1247,7 @@ function whenVisible(c, cb) { new IntersectionObserver(([e]) => cb(e.isIntersect
       $$('a[href*="wa.me/"]').forEach(a => { a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + wa); });
     }
     $$('a[href^="mailto:"]').forEach(a => {
-      if (!c.email) { if (a.closest('li')) a.closest('li').remove(); else a.remove(); return; }
+      if (!c.email) return;
       a.href = 'mailto:' + c.email; if (a.textContent.trim() === OLD_MAIL) a.textContent = c.email;
     });
     // extra contacts, Telegram, Instagram
@@ -1260,7 +1312,7 @@ function whenVisible(c, cb) { new IntersectionObserver(([e]) => cb(e.isIntersect
     $('#annClose').onclick = () => { $('#ann').classList.add('hidden'); try { sessionStorage.setItem('avtovoz_ann_closed', a.text); } catch {} };
   }
 
-  fetch(API + '/api/site').then(r => r.ok ? r.json() : Promise.reject())
+  window.loadSite()
     .then(d => { applyContacts(d.contacts); applyRoutes(d.routes); applyAnnouncement(d.announcement); })
     .catch(() => {}); // нет связи с сервером — остаётся то, что написано на странице
 })();
@@ -1272,7 +1324,7 @@ function whenVisible(c, cb) { new IntersectionObserver(([e]) => cb(e.isIntersect
   const CUR = { USD: '$', RUB: '₽', KGS: 'сом' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const price = c => c.price ? c.price.toLocaleString('ru-RU') + ' ' + CUR[c.currency] : 'Цена по запросу';
-  const photo = n => API + '/photos/' + encodeURIComponent(n);
+  const photo = u => u;
   let cars = [], country = 'Все';
 
   function showEmpty() { grid.innerHTML = ''; filter.innerHTML = ''; empty.classList.remove('hidden'); }
@@ -1346,10 +1398,10 @@ function whenVisible(c, cb) { new IntersectionObserver(([e]) => cb(e.isIntersect
   $('#cmImg').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   $('#cmImg').addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) showPhoto(idx + (dx < 0 ? 1 : -1)); sx = null; });
 
-  fetch(API + '/api/cars').then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => {
+  window.loadCars()
+    .then(list => {
       // сначала в наличии / в пути / бронь, проданные — в конце
-      cars = (d.cars || []).sort((a, b) => (a.status === 'sold') - (b.status === 'sold'));
+      cars = list.sort((a, b) => (a.status === 'sold') - (b.status === 'sold'));
       if (!cars.length) return showEmpty();
       empty.classList.add('hidden'); renderFilter(); render();
     })
