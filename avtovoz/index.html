@@ -1199,7 +1199,7 @@ function whenVisible(c, cb) { new IntersectionObserver(([e]) => cb(e.isIntersect
     transmission: pick(r, 'Коробка'), drive: pick(r, 'Привод'), country: pick(r, 'Страна'),
     color: pick(r, 'Цвет'), location: pick(r, 'Где находится', 'Город'), description: pick(r, 'Описание'),
     photos: pick(r, 'Фото', 'Фото (ссылки)').split(/[\s,;]+/).filter(x => /^https?:\/\//.test(x)).map(photoUrl)
-  })).filter(c => c.brand || c.model));
+  })).filter(c => (c.brand || c.model) && !/^пример/i.test(c.description)));
 
   window.loadSite = () => Promise.all([
     tab('Маршруты').catch(() => []), tab('Контакты').catch(() => []), tab('Объявление').catch(() => [])
