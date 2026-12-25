@@ -10,6 +10,9 @@ const crypto = require('node:crypto');
 
 const BUCKET = process.env.BUCKET || 'dst-logistic-avtovoz312';
 const S3 = 'https://storage.yandexcloud.net/' + BUCKET;
+// закрытый бакет: заявки, заказы, документы, реквизиты — их не видно с сайта
+const S3P = 'https://storage.yandexcloud.net/' + (process.env.BUCKET_PRIVATE || BUCKET + '-private');
+const MAX_DOC_BYTES = 2.5 * 1024 * 1024;
 const ADMIN_LOGIN = process.env.ADMIN_LOGIN || '';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const ORIGINS = ['https://avtovoz312.ru', 'https://www.avtovoz312.ru', 'http://localhost:8765'];
@@ -25,33 +28,43 @@ const DEFAULT_SITE = {
   ],
   contacts: { phone: '+996 777 777 737', whatsapp: '+996 777 777 737', email: 'damka-1984@mail.ru', telegram: '', instagram: 'moskva_kyrgyzstan_avtovoz', extra: [{ role: '', name: 'Тилек', phone: '+996 777 777 757' }] },
   announcement: { enabled: false, text: '' },
+  offices: [
+    { title: 'Офис в Бишкеке', address: 'г. Бишкек, Свердловский район, автомагистраль ЭМ‑07 (северная объездная дорога), ТЛЦ «Караван», Биримдик Кут, 2‑я улица, 18/5, 720005' },
+    { title: 'Стоянка в Москве', address: 'Москва, м. Аннино, Варшавское шоссе 170Г, стр. 29' },
+    { title: 'Офис в Санкт‑Петербурге', address: 'Санкт‑Петербург, м. Купчино, Витебский проспект, 107' },
+  ],
+  texts: { heroLead: '', aboutLead: '', contactLead: '' },
+  reviews: [],
+  faq: [],
+  snow: true,
 };
 
 // ---------- хранилище ----------
 let TOKEN = '';
 const auth = () => ({ 'X-YaCloud-SubjectToken': TOKEN });
-let bucketReady = false;
-async function ensureBucket() {
-  if (bucketReady) return;
-  const h = await fetch(S3, { method: 'HEAD', headers: auth() });
+const ready = {};
+async function ensureBucket(url = S3, pub = true) {
+  if (ready[url]) return;
+  const h = await fetch(url, { method: 'HEAD', headers: auth() });
   if (h.status === 404) {
-    const r = await fetch(S3, { method: 'PUT', headers: { ...auth(), 'x-amz-acl': 'public-read' } });
+    const r = await fetch(url, { method: 'PUT', headers: { ...auth(), ...(pub ? { 'x-amz-acl': 'public-read' } : {}) } });
     if (!r.ok && r.status !== 409) throw new Error('Не удалось создать бакет: ' + r.status + ' ' + await r.text());
   } else if (!h.ok) throw new Error('Нет доступа к бакету: ' + h.status);
-  bucketReady = true;
+  ready[url] = true;
 }
-async function getJson(key, fallback) {
-  const r = await fetch(S3 + '/' + key, { headers: auth() });
+async function getJson(key, fallback, base = S3) {
+  const r = await fetch(base + '/' + key, { headers: auth() });
   if (r.status === 404) return fallback;
   if (!r.ok) throw new Error('Ошибка чтения ' + key + ': ' + r.status);
   return r.json();
 }
-async function putObj(key, body, type, pub) {
-  const r = await fetch(S3 + '/' + key, { method: 'PUT', body, headers: { ...auth(), 'Content-Type': type, ...(pub ? { 'x-amz-acl': 'public-read', 'Cache-Control': 'public, max-age=31536000, immutable' } : { 'Cache-Control': 'no-store' }) } });
+async function putObj(key, body, type, pub, base = S3) {
+  const r = await fetch(base + '/' + key, { method: 'PUT', body, headers: { ...auth(), 'Content-Type': type, ...(pub ? { 'x-amz-acl': 'public-read', 'Cache-Control': 'public, max-age=31536000, immutable' } : { 'Cache-Control': 'no-store' }) } });
   if (!r.ok) throw new Error('Ошибка записи ' + key + ': ' + r.status + ' ' + await r.text());
 }
-const putJson = (key, data) => putObj(key, JSON.stringify(data), 'application/json; charset=utf-8', false);
-const delObj = key => fetch(S3 + '/' + key, { method: 'DELETE', headers: auth() }).catch(() => {});
+const putJson = (key, data, base = S3) => putObj(key, JSON.stringify(data), 'application/json; charset=utf-8', false, base);
+const delObj = (key, base = S3) => fetch(base + '/' + key, { method: 'DELETE', headers: auth() }).catch(() => {});
+async function privateReady() { await ensureBucket(S3P, false); }
 
 // ---------- проверка данных ----------
 function httpError(status, message) { const e = new Error(message); e.status = status; return e; }
@@ -74,6 +87,25 @@ function cleanContacts(c) {
   if (out.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(out.email)) throw httpError(400, 'Проверьте почту');
   return out;
 }
+const list = (v, max, fn) => (Array.isArray(v) ? v : []).slice(0, max).map(fn);
+const cleanOffices = v => list(v, 12, o => ({ title: str(o.title, 60), address: str(o.address, 300) })).filter(o => o.address);
+const cleanTexts = t => ({ heroLead: str(t && t.heroLead, 400), aboutLead: str(t && t.aboutLead, 800), contactLead: str(t && t.contactLead, 400) });
+const cleanReviews = v => list(v, 40, r => ({ name: str(r.name, 60), city: str(r.city, 60), text: str(r.text, 800), rating: Math.min(5, Math.max(1, Number(r.rating) || 5)) })).filter(r => r.text);
+const cleanFaq = v => list(v, 40, f => ({ q: str(f.q, 200), a: str(f.a, 1500) })).filter(f => f.q && f.a);
+const id8 = () => crypto.randomBytes(6).toString('hex');
+const STAGES = ['request', 'loading', 'transit', 'border', 'delivered', 'canceled'];
+function cleanOrder(o, prev = {}) {
+  const out = { ...prev };
+  for (const [k, max] of Object.entries({ client: 100, phone: 40, sender: 400, receiver: 400, from: 100, to: 100, loadDate: 20, unloadDate: 20,
+    driver: 100, driverPhone: 40, driverPassport: 100, truck: 40, trailer: 40, notes: 3000, docsAttached: 300 })) if (k in o) out[k] = str(o[k], max);
+  for (const k of ['price', 'paid']) if (k in o) out[k] = num(o[k]);
+  if ('currency' in o) out.currency = CURRENCIES.includes(o.currency) ? o.currency : 'USD';
+  if ('stage' in o) out.stage = STAGES.includes(o.stage) ? o.stage : 'request';
+  if ('cars' in o) out.cars = list(o.cars, 12, c => ({ car: str(c.car, 100), vin: str(c.vin, 30).toUpperCase(), plate: str(c.plate, 20), color: str(c.color, 30) })).filter(c => c.car || c.vin);
+  out.stage ||= 'request'; out.currency ||= 'USD'; out.cars ||= [];
+  return out;
+}
+const cleanSettings = s => { const o = {}; for (const [k, max] of Object.entries({ company: 150, address: 300, inn: 40, bank: 300, director: 100, phone: 60, email: 80, cmrPlace: 100 })) o[k] = str(s && s[k], max); return o; };
 const cleanAnnouncement = a => ({ enabled: !!(a && a.enabled), text: str(a && a.text, 200) });
 const TEXT_FIELDS = { brand: 60, model: 80, engine: 60, fuel: 30, transmission: 30, drive: 30, country: 40, color: 40, location: 60, description: 3000 };
 function cleanCar(input, prev = {}) {
@@ -127,6 +159,11 @@ async function route(method, path, headers, body) {
     if ('routes' in body) site.routes = cleanRoutes(body.routes);
     if ('contacts' in body) site.contacts = cleanContacts(body.contacts);
     if ('announcement' in body) site.announcement = cleanAnnouncement(body.announcement);
+    if ('offices' in body) site.offices = cleanOffices(body.offices);
+    if ('texts' in body) site.texts = cleanTexts(body.texts);
+    if ('reviews' in body) site.reviews = cleanReviews(body.reviews);
+    if ('faq' in body) site.faq = cleanFaq(body.faq);
+    if ('snow' in body) site.snow = !!body.snow;
     await putJson('site.json', site);
     return [200, site];
   }
@@ -140,6 +177,95 @@ async function route(method, path, headers, body) {
     const name = `${Date.now().toString(36)}-${crypto.randomBytes(6).toString('hex')}.${m[2] === 'jpeg' ? 'jpg' : m[2]}`;
     await putObj('photos/' + name, buf, m[1], true);
     return [201, { name }];
+  }
+
+  // ---------- заявки с сайта ----------
+  if (parts[1] === 'leads') {
+    await privateReady();
+    const leads = await getJson('leads.json', [], S3P);
+    if (method === 'POST' && !parts[2]) {
+      if (body.website) return [201, { ok: true }]; // ловушка для ботов
+      const lead = { id: id8(), name: str(body.name, 80), phone: str(body.phone, 40), route: str(body.route, 120), car: str(body.car, 120),
+        comment: str(body.comment, 1000), status: 'new', createdAt: Date.now() };
+      if (!lead.phone || lead.phone.replace(/\D/g, '').length < 6) throw httpError(400, 'Укажите телефон');
+      const recent = leads.filter(l => l.phone === lead.phone && Date.now() - l.createdAt < 60e3);
+      if (recent.length) return [201, { ok: true }];
+      leads.unshift(lead); await putJson('leads.json', leads.slice(0, 1000), S3P);
+      return [201, { ok: true }];
+    }
+    if (!isAuthed(headers)) throw httpError(401, 'Нужно войти в кабинет');
+    if (method === 'GET') return [200, { leads }];
+    const i = leads.findIndex(l => l.id === parts[2]);
+    if (i === -1) throw httpError(404, 'Заявка не найдена');
+    if (method === 'PUT') { leads[i].status = ['new', 'work', 'done'].includes(body.status) ? body.status : leads[i].status; leads[i].note = str(body.note ?? leads[i].note, 500); }
+    else if (method === 'DELETE') leads.splice(i, 1);
+    else throw httpError(405, 'Метод не поддерживается');
+    await putJson('leads.json', leads, S3P);
+    return [200, { leads }];
+  }
+
+  // ---------- реквизиты компании (для CMR и договоров) ----------
+  if (parts[1] === 'settings') {
+    if (!isAuthed(headers)) throw httpError(401, 'Нужно войти в кабинет');
+    await privateReady();
+    if (method === 'GET') return [200, cleanSettings(await getJson('settings.json', {}, S3P))];
+    if (method !== 'PUT') throw httpError(405, 'Метод не поддерживается');
+    const st = cleanSettings(body); await putJson('settings.json', st, S3P);
+    return [200, st];
+  }
+
+  // ---------- заказы и документы ----------
+  if (parts[1] === 'orders' || parts[1] === 'docs') {
+    if (!isAuthed(headers)) throw httpError(401, 'Нужно войти в кабинет');
+    await privateReady();
+    const orders = await getJson('orders.json', [], S3P);
+    const save = () => putJson('orders.json', orders, S3P);
+    if (parts[1] === 'orders') {
+      const oid = parts[2];
+      if (method === 'GET' && !oid) return [200, { orders }];
+      if (method === 'POST' && !oid) {
+        const o = cleanOrder(body);
+        o.id = id8(); o.no = orders.reduce((m, x) => Math.max(m, x.no || 0), 0) + 1; o.docs = [];
+        o.createdAt = o.updatedAt = Date.now();
+        orders.unshift(o); await save();
+        return [201, { order: o }];
+      }
+      const i = orders.findIndex(o => o.id === oid);
+      if (i === -1) throw httpError(404, 'Заказ не найден');
+      if (method === 'PUT') { orders[i] = { ...cleanOrder(body, orders[i]), updatedAt: Date.now() }; await save(); return [200, { order: orders[i] }]; }
+      if (method === 'DELETE') {
+        const [o] = orders.splice(i, 1); await save();
+        for (const d of o.docs || []) await delObj(d.key, S3P);
+        return [200, { ok: true }];
+      }
+      throw httpError(405, 'Метод не поддерживается');
+    }
+    // /api/docs/<orderId>[/<docId>]
+    const o = orders.find(x => x.id === parts[2]);
+    if (!o) throw httpError(404, 'Заказ не найден');
+    o.docs ||= [];
+    if (method === 'POST' && !parts[3]) {
+      const m = /^data:([\w.+-]+\/[\w.+-]+);base64,([A-Za-z0-9+/=\s]+)$/.exec(String(body.data || ''));
+      if (!m) throw httpError(400, 'Не удалось прочитать файл');
+      const buf = Buffer.from(m[2], 'base64');
+      if (!buf.length || buf.length > MAX_DOC_BYTES) throw httpError(400, 'Файл больше 2,5 МБ — уменьшите или сожмите его');
+      if (o.docs.length >= 50) throw httpError(400, 'Не больше 50 файлов в заказе');
+      const name = str(body.name, 120).replace(/[\\/:*?"<>|]/g, '_') || 'файл';
+      const doc = { id: id8(), name, type: m[1], size: buf.length, kind: str(body.kind, 40), at: Date.now() };
+      doc.key = `docs/${o.id}/${doc.id}`;
+      await putObj(doc.key, buf, m[1], false, S3P);
+      o.docs.push(doc); await save();
+      return [201, { order: o }];
+    }
+    const d = o.docs.find(x => x.id === parts[3]);
+    if (!d) throw httpError(404, 'Файл не найден');
+    if (method === 'GET') {
+      const r = await fetch(S3P + '/' + d.key, { headers: auth() });
+      if (!r.ok) throw httpError(404, 'Файл не найден');
+      return [200, Buffer.from(await r.arrayBuffer()), d.type];
+    }
+    if (method === 'DELETE') { o.docs = o.docs.filter(x => x !== d); await save(); await delObj(d.key, S3P); return [200, { order: o }]; }
+    throw httpError(405, 'Метод не поддерживается');
   }
 
   if (parts[1] !== 'cars') throw httpError(404, 'Не найдено');
@@ -198,7 +324,8 @@ module.exports.handler = async (event, context) => {
       try { body = JSON.parse(raw); } catch { throw httpError(400, 'Неверный формат запроса'); }
     }
     const path = (event.queryStringParameters && event.queryStringParameters.path) || '/health';
-    const [status, data] = await route(method, path, headers, body);
+    const [status, data, type] = await route(method, path, headers, body);
+    if (Buffer.isBuffer(data)) return { statusCode: status, headers: { ...out, 'Content-Type': type || 'application/octet-stream' }, body: data.toString('base64'), isBase64Encoded: true };
     return reply(status, data);
   } catch (err) {
     const status = err.status || 500;

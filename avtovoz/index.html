@@ -362,6 +362,24 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
 }
 .price-foot{margin-top:24px;font-size:14px}
 /* extra contacts */
+.leadf{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:760px;margin:8px auto 0}
+.leadf__g{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.leadf input,.leadf select{width:100%;background:var(--color-liquid-abyss);border:1px solid rgba(255,255,255,.14);border-radius:6px;color:#fff;font:400 16px/1.3 var(--font-matter);padding:14px}
+.leadf input:focus,.leadf select:focus{outline:none;border-color:var(--color-liquid-mist)}
+.leadf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.leadf__msg{min-height:1.3em;font-size:15px;color:var(--color-liquid-mist)}
+@media (max-width:600px){.leadf__g{grid-template-columns:1fr}}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.rev{background:var(--color-liquid-kelp);border-radius:var(--radius-cards);padding:28px;display:flex;flex-direction:column;gap:14px}
+.rev .stars{color:#ffd28a;letter-spacing:2px}.rev p{color:var(--color-silver-mist);font-size:16px;line-height:1.5}
+.rev b{color:#fff;font-weight:500}.rev span{font-size:13px;color:var(--color-liquid-mist)}
+.faqs{display:flex;flex-direction:column;gap:10px;max-width:860px}
+.faqs details{background:var(--color-liquid-kelp);border-radius:16px;padding:20px 24px}
+.faqs summary{cursor:pointer;color:#fff;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"+";color:var(--color-liquid-mist);font-size:22px;line-height:1}
+.faqs details[open] summary::after{content:"−"}
+.faqs details p{margin-top:12px;color:var(--color-silver-mist);line-height:1.55;white-space:pre-line}
 .cta__extra{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:4px}
 .cta__extra a,.cta__extra span{color:var(--color-liquid-mist);font-size:15px}
 .cta__extra b{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--color-slate-deep);font-weight:400;margin-bottom:4px}
@@ -474,7 +492,7 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
     </div>
   </div>
   <nav class="qnav" id="qnav" aria-label="Быстрый переход">
-    <a href="#top">Главная</a><a href="#routes">Маршруты</a><a href="#prices">Цены</a><a href="#cars">Авто в наличии</a><a href="#about">О компании</a><a href="#film">Видео</a><a href="#fleet">Автопарк</a><a href="#guarantees">Гарантии</a><a href="#tasks">Как работаем</a><a href="#address">Адреса</a><a href="#contact">Контакты</a>
+    <a href="#top">Главная</a><a href="#routes">Маршруты</a><a href="#prices">Цены</a><a href="#cars">Авто в наличии</a><a href="#about">О компании</a><a href="#film">Видео</a><a href="#fleet">Автопарк</a><a href="#guarantees">Гарантии</a><a href="#tasks">Как работаем</a><a href="#reviews" class="hidden">Отзывы</a><a href="#faq" class="hidden">Вопросы</a><a href="#address">Адреса</a><a href="#contact">Контакты</a>
   </nav>
 </header>
 
@@ -489,7 +507,7 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
     <div class="hero__stack">
       <span class="label label--lg rv">DST‑Logistic · Бишкек · Москва · Санкт‑Петербург · Минск</span>
       <h1 class="h-hero split" data-split>Доставка автомобилей автовозом из&nbsp;Бишкека</h1>
-      <p class="lead rv" data-d="2">Из Бишкека — в Москву, Санкт‑Петербург и Минск. Многоярусные автовозы, договор на каждую перевозку, пакет Drive включён.</p>
+      <p class="lead rv" data-d="2" id="heroLead">Из Бишкека — в Москву, Санкт‑Петербург и Минск. Многоярусные автовозы, договор на каждую перевозку, пакет Drive включён.</p>
       <div class="hero__btns rv" data-d="3">
         <a href="#contact" class="btn">Рассчитать перевозку <svg width="12" height="12"><use href="#arr"/></svg></a>
         <a href="#routes" class="btn btn--ghost">Маршруты</a>
@@ -520,7 +538,7 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
       <h2 class="h-lg split" data-split>Больше десяти лет на&nbsp;маршрутах</h2>
     </div>
     <div class="about">
-      <p class="lead rv">Компания «DST‑Logistic» уже более 10 лет занимается перевозкой автомобилей на автовозах по Кыргызстану, России, Беларуси и ближнему зарубежью.</p>
+      <p class="lead rv" id="aboutLead">Компания «DST‑Logistic» уже более 10 лет занимается перевозкой автомобилей на автовозах по Кыргызстану, России, Беларуси и ближнему зарубежью.</p>
       <div class="rv" data-d="1">
         <p>За время работы мы постоянно совершенствовали сервис и логистику — это позволило выйти на новый уровень качества обслуживания клиентов.</p>
         <p>Перевозим один или несколько легковых автомобилей на многоярусном автотранспортёре между городами и странами — быстро и недорого.</p>
@@ -814,6 +832,22 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
   </div>
 </section>
 
+<!-- REVIEWS -->
+<section class="sec hidden" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Отзывы</span><h2 class="h-lg">Что говорят клиенты</h2></div>
+    <div class="revs" id="revGrid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec hidden" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Вопросы</span><h2 class="h-lg">Частые вопросы</h2></div>
+    <div class="faqs" id="faqList"></div>
+  </div>
+</section>
+
 <!-- FILM: delivery -->
 <section class="film film--b" aria-label="Видео автовоза">
   <div class="film__frame" data-clip>
@@ -838,16 +872,28 @@ footer{background:var(--color-liquid-deep);margin-top:clamp(96px,12vw,var(--spac
       <span class="label label--lg">Связаться с нами</span>
       <h2 class="h-lg split" data-split>Рассчитаем перевозку вашего автомобиля</h2>
       <a href="tel:+996777777737" class="phone">+996 777 777 737</a>
-      <p class="lead">Позвоните или напишите — подскажем по маршруту, срокам и стоимости. Почта: <a class="mail" href="mailto:damka-1984@mail.ru">damka-1984@mail.ru</a></p>
+      <p class="lead" id="contactLead">Позвоните или напишите — подскажем по маршруту, срокам и стоимости. Почта: <a class="mail" href="mailto:damka-1984@mail.ru">damka-1984@mail.ru</a></p>
       <div class="cta__btns">
         <a href="tel:+996777777737" class="btn">Позвонить <svg width="12" height="12"><use href="#arr"/></svg></a>
         <a href="https://wa.me/996777777737" class="btn btn--ghost" target="_blank" rel="noopener">WhatsApp</a>
         <a href="mailto:damka-1984@mail.ru" class="btn btn--ghost">Написать</a>
       </div>
+      <form class="leadf hidden" id="leadForm" autocomplete="on">
+        <span class="label">Или оставьте заявку — перезвоним</span>
+        <div class="leadf__g">
+          <input name="name" placeholder="Ваше имя" autocomplete="name">
+          <input name="phone" placeholder="Телефон *" inputmode="tel" autocomplete="tel" required>
+          <select name="route" id="leadRoute"><option value="">Маршрут</option></select>
+          <input name="car" placeholder="Марка и модель авто">
+        </div>
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Оставить заявку <svg width="12" height="12"><use href="#arr"/></svg></button>
+        <p class="leadf__msg" id="leadMsg" role="status"></p>
+      </form>
       <div class="cta__extra" id="address">
-        <a href="https://yandex.ru/maps/?text=%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C%20%D0%A2%D0%9B%D0%A6%20%D0%9A%D0%B0%D1%80%D0%B0%D0%B2%D0%B0%D0%BD%2C%20%D0%91%D0%B8%D1%80%D0%B8%D0%BC%D0%B4%D0%B8%D0%BA%20%D0%9A%D1%83%D1%82%202-%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2018/5" target="_blank" rel="noopener"><b>Офис в Бишкеке</b>г. Бишкек, Свердловский район, автомагистраль ЭМ‑07 (северная объездная дорога), ТЛЦ «Караван», Биримдик Кут, 2‑я улица, 18/5, 720005</a>
-        <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC.%20%D0%90%D0%BD%D0%BD%D0%B8%D0%BD%D0%BE%2C%20%D0%92%D0%B0%D1%80%D1%88%D0%B0%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%20170%D0%93%2C%20%D1%81%D1%82%D1%80.%2029" target="_blank" rel="noopener"><b>Стоянка в Москве</b>Москва, м. Аннино, Варшавское шоссе 170Г, стр. 29</a>
-        <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20107" target="_blank" rel="noopener"><b>Офис в Санкт‑Петербурге</b>Санкт‑Петербург, м. Купчино, Витебский проспект, 107</a>
+        <a class="office" href="https://yandex.ru/maps/?text=%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C%20%D0%A2%D0%9B%D0%A6%20%D0%9A%D0%B0%D1%80%D0%B0%D0%B2%D0%B0%D0%BD%2C%20%D0%91%D0%B8%D1%80%D0%B8%D0%BC%D0%B4%D0%B8%D0%BA%20%D0%9A%D1%83%D1%82%202-%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2018/5" target="_blank" rel="noopener"><b>Офис в Бишкеке</b>г. Бишкек, Свердловский район, автомагистраль ЭМ‑07 (северная объездная дорога), ТЛЦ «Караван», Биримдик Кут, 2‑я улица, 18/5, 720005</a>
+        <a class="office" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BC.%20%D0%90%D0%BD%D0%BD%D0%B8%D0%BD%D0%BE%2C%20%D0%92%D0%B0%D1%80%D1%88%D0%B0%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%20170%D0%93%2C%20%D1%81%D1%82%D1%80.%2029" target="_blank" rel="noopener"><b>Стоянка в Москве</b>Москва, м. Аннино, Варшавское шоссе 170Г, стр. 29</a>
+        <a class="office" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%92%D0%B8%D1%82%D0%B5%D0%B1%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20107" target="_blank" rel="noopener"><b>Офис в Санкт‑Петербурге</b>Санкт‑Петербург, м. Купчино, Витебский проспект, 107</a>
         <a href="tel:+996777777737"><b>Дамира · Telegram · WhatsApp</b>+996 777 777 737</a>
         <a href="tel:+996777777757"><b>Тилек</b>+996 777 777 757</a>
         <a href="https://instagram.com/moskva_kyrgyzstan_avtovoz" target="_blank" rel="noopener"><b>Instagram</b>@moskva_kyrgyzstan_avtovoz</a>
@@ -1323,8 +1369,55 @@ if (!window.AVTOVOZ_FN) $$('a[href="admin/"]').forEach(a => a.style.display = 'n
     $('#annClose').onclick = () => { $('#ann').classList.add('hidden'); try { sessionStorage.setItem('avtovoz_ann_closed', a.text); } catch {} };
   }
 
+  const mapUrl = a => 'https://yandex.ru/maps/?text=' + encodeURIComponent(a);
+  function applyMore(d) {
+    if (Array.isArray(d.offices) && d.offices.length) {
+      const box = $('#address');
+      $$('.office', box).forEach(a => a.parentNode.removeChild(a));
+      box.insertAdjacentHTML('afterbegin', d.offices.map(o => `<a class="office" href="${esc(mapUrl(o.address))}" target="_blank" rel="noopener"><b>${esc(o.title || 'Адрес')}</b>${esc(o.address)}</a>`).join(''));
+      const fc = $('#footContacts');
+      if (fc) {
+        $$('li', fc).filter(li => li.querySelector('a[href*="yandex.ru/maps"]')).forEach(li => li.parentNode.removeChild(li));
+        fc.insertAdjacentHTML('beforeend', d.offices.map(o => `<li><a href="${esc(mapUrl(o.address))}" target="_blank" rel="noopener">${esc(o.title ? o.title + ': ' : '')}${esc(o.address)}</a></li>`).join(''));
+      }
+    }
+    const t = d.texts || {};
+    if (t.heroLead) $('#heroLead').textContent = t.heroLead;
+    if (t.aboutLead) $('#aboutLead').textContent = t.aboutLead;
+    if (t.contactLead) $('#contactLead').textContent = t.contactLead;
+    if (Array.isArray(d.reviews) && d.reviews.length) {
+      $('#revGrid').innerHTML = d.reviews.map(r => `<div class="rev"><div class="stars">${'★'.repeat(r.rating || 5)}</div><p>${esc(r.text)}</p><div><b>${esc(r.name || 'Клиент')}</b>${r.city ? `<br><span>${esc(r.city)}</span>` : ''}</div></div>`).join('');
+      $('#reviews').classList.remove('hidden'); $$('.qnav a[href="#reviews"]').forEach(a => a.classList.remove('hidden'));
+    }
+    if (Array.isArray(d.faq) && d.faq.length) {
+      $('#faqList').innerHTML = d.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+      $('#faq').classList.remove('hidden'); $$('.qnav a[href="#faq"]').forEach(a => a.classList.remove('hidden'));
+    }
+    if (d.snow === false) { const c = $('#snow'); if (c) c.style.display = 'none'; $$('.logo .hat').forEach(h => h.style.display = 'none'); }
+    const sel = $('#leadRoute');
+    if (sel && Array.isArray(d.routes)) sel.innerHTML = '<option value="">Маршрут</option>' + d.routes.filter(r => r.visible !== false).map(r => `<option>${esc(r.from)} → ${esc(r.to)}</option>`).join('') + '<option>Другой маршрут</option>';
+  }
+
+  // форма заявки — работает, когда подключён кабинет
+  const lf = $('#leadForm');
+  if (lf && window.AVTOVOZ_FN) {
+    lf.classList.remove('hidden');
+    lf.onsubmit = async e => {
+      e.preventDefault(); const btn = lf.querySelector('button'), msg = $('#leadMsg');
+      const body = Object.fromEntries(new FormData(lf));
+      if (digits(body.phone).length < 6) { msg.textContent = 'Укажите телефон, чтобы мы могли перезвонить'; return; }
+      btn.disabled = true; msg.textContent = 'Отправляем…';
+      try {
+        const r = await fetch(window.AVTOVOZ_URL('/api/leads'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Ошибка');
+        lf.reset(); msg.textContent = 'Спасибо! Заявка отправлена — скоро перезвоним.';
+      } catch (err) { msg.textContent = (err.message && err.message !== 'Failed to fetch' ? err.message : 'Не удалось отправить') + '. Позвоните нам или напишите в WhatsApp.'; }
+      finally { btn.disabled = false; }
+    };
+  }
+
   window.loadSite()
-    .then(d => { applyContacts(d.contacts); applyRoutes(d.routes); applyAnnouncement(d.announcement); })
+    .then(d => { applyMore(d); applyContacts(d.contacts); applyRoutes(d.routes); applyAnnouncement(d.announcement); })
     .catch(() => {}); // нет связи с сервером — остаётся то, что написано на странице
 })();
 

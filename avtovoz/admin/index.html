@@ -92,6 +92,38 @@ textarea{min-height:110px;resize:vertical}
 .preview-ann{margin-top:16px;padding:12px 16px;border-radius:8px;background:var(--gradient-aurora-gradient);color:#012624;font-size:14px;text-align:center}
 .savebar{position:sticky;bottom:0;padding:14px 0;background:linear-gradient(transparent,var(--color-liquid-abyss) 30%);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#cbfffc;color:#012624;padding:12px 18px;border-radius:8px;font-weight:500;z-index:50;transition:opacity .3s}
+/* кабинет 2.0 */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:20px 0 0;padding:4px;border-radius:10px;background:var(--color-liquid-kelp);max-width:420px}
+.seg button{border:0;border-radius:7px;padding:12px;cursor:pointer;background:none;color:var(--color-silver-mist);font:500 15px/1 var(--font-matter)}
+.seg button.on{background:#cbfffc;color:#012624}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:8px}.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;flex:none}
+.cnt{font-style:normal;display:inline-block;min-width:18px;padding:2px 6px;border-radius:999px;background:#fad1ff;color:#012624;font-size:11px;margin-left:4px}
+.ordbar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:0;cursor:pointer;border-radius:999px;padding:8px 12px;background:var(--color-liquid-kelp);color:var(--color-liquid-mist);font:500 12px/1 var(--font-matter)}
+.chip.on{background:#cbfffc;color:#012624}
+.ord{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--color-liquid-kelp);border-radius:12px;padding:14px;cursor:pointer}
+.ord b{color:#fff;font-weight:500}.ord .meta{font-size:13px;margin-top:4px}
+.st{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:var(--color-liquid-deep);color:#cbfffc;white-space:nowrap}
+.st.request{color:#fde9ff}.st.delivered{background:#cbfffc;color:#012624}.st.canceled{color:#999;text-decoration:line-through}.st.border{color:#ffd28a}
+.pay{font-size:12px;margin-top:4px}.pay.debt{color:#fad1ff}
+.carrow{display:grid;grid-template-columns:1.4fr 1.2fr .8fr .8fr auto;gap:8px;align-items:end}
+.carrow button,.rowx{height:44px;width:44px;border:0;border-radius:6px;cursor:pointer;background:var(--color-liquid-deep);color:#fad1ff}
+@media (max-width:700px){.carrow{grid-template-columns:1fr 1fr}.carrow button{grid-column:1/-1;width:100%}}
+.doc{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--color-liquid-deep);border-radius:10px;padding:10px 12px}
+.doc .ic{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:var(--color-liquid-kelp);font-size:11px;color:#cbfffc;font-weight:500}
+.doc .acts{display:flex;gap:6px}
+.docadd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.docadd select{width:auto}
+.lead{display:grid;grid-template-columns:1fr auto;gap:12px;background:var(--color-liquid-kelp);border-radius:12px;padding:14px}
+.lead.new{box-shadow:inset 3px 0 0 #fad1ff}
+.lead b{color:#fff;font-weight:500}.lead .meta{font-size:13px;margin-top:4px}
+.lead .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}.lead select{width:auto;padding:8px}
+@media (max-width:600px){.lead,.ord{grid-template-columns:1fr}.lead .acts{justify-content:flex-start}}
+.ed{display:grid;gap:8px;background:var(--color-liquid-kelp);border-radius:12px;padding:12px;grid-template-columns:1fr 2fr auto}
+.ed.rev{grid-template-columns:1fr 1fr 90px auto}.ed.rev .wide,.ed.faq .wide{grid-column:1/-1}
+.ed.faq{grid-template-columns:1fr auto}
+@media (max-width:600px){.ed,.ed.rev{grid-template-columns:1fr 1fr}.ed .rowx{grid-column:1/-1;width:100%}}
 </style>
 </head>
 <body>
@@ -109,7 +141,7 @@ textarea{min-height:110px;resize:vertical}
 <section class="login" id="loginView">
   <form id="loginForm" class="card">
     <h1>Вход в кабинет</h1>
-    <p>Здесь вы добавляете автомобили, меняете маршруты и цены, контакты и объявление на сайте.</p>
+    <p>Заявки клиентов, заказы и документы, а также всё, что показано на сайте.</p>
     <label class="f">Логин<input name="login" autocomplete="username" required></label>
     <label class="f">Пароль<input name="password" type="password" autocomplete="current-password" required></label>
     <div class="err" id="loginErr"></div>
@@ -119,14 +151,153 @@ textarea{min-height:110px;resize:vertical}
 
 <!-- КАБИНЕТ -->
 <main class="wrap hidden" id="appView">
+  <div class="seg" id="seg">
+    <button class="on" data-g="work">Работа <i class="cnt hidden" id="leadCnt"></i></button>
+    <button data-g="site">Сайт</button>
+  </div>
   <nav class="tabs" id="tabs">
-    <button class="tab on" data-tab="cars">Машины</button>
-    <button class="tab" data-tab="routes">Маршруты и цены</button>
-    <button class="tab" data-tab="contacts">Контакты</button>
-    <button class="tab" data-tab="ann">Объявление</button>
+    <button class="tab on" data-g="work" data-tab="leads">Заявки</button>
+    <button class="tab" data-g="work" data-tab="orders">Заказы и документы</button>
+    <button class="tab" data-g="work" data-tab="req">Реквизиты</button>
+    <button class="tab hidden" data-g="site" data-tab="cars">Машины</button>
+    <button class="tab hidden" data-g="site" data-tab="routes">Маршруты и цены</button>
+    <button class="tab hidden" data-g="site" data-tab="contacts">Контакты</button>
+    <button class="tab hidden" data-g="site" data-tab="offices">Адреса</button>
+    <button class="tab hidden" data-g="site" data-tab="texts">Тексты и снег</button>
+    <button class="tab hidden" data-g="site" data-tab="reviews">Отзывы</button>
+    <button class="tab hidden" data-g="site" data-tab="faq">Вопросы</button>
+    <button class="tab hidden" data-g="site" data-tab="ann">Объявление</button>
   </nav>
 
-  <section class="pane" id="pane-cars">
+  <!-- ЗАЯВКИ -->
+  <section class="pane" id="pane-leads">
+    <div class="toolbar"><div><span class="label">С сайта, кнопка «Оставить заявку»</span><h1>Заявки</h1>
+      <p class="hint">Новые заявки клиентов появляются здесь сами. Позвоните или напишите клиенту, отметьте статус, а когда договоритесь — нажмите «Создать заказ».</p></div>
+      <button class="btn btn--ghost" id="leadsReload">Обновить</button></div>
+    <div class="list" id="leadList"></div>
+    <p id="leadEmpty" class="hidden" style="padding:40px 0;text-align:center">Заявок пока нет. Как только клиент оставит заявку на сайте, она появится здесь.</p>
+  </section>
+
+  <!-- ЗАКАЗЫ -->
+  <section class="pane hidden" id="pane-orders">
+    <div class="toolbar"><div><span class="label">Учёт перевозок</span><h1 id="ordTitle">Заказы</h1>
+      <p class="hint">Клиент, машины с VIN, водитель, оплата и этап доставки — всё в одном месте. Внутри заказа можно хранить документы (фото и PDF) и распечатать заполненный CMR и договор.</p></div>
+      <button class="btn" id="ordNew">+ Новый заказ</button></div>
+    <div class="ordbar">
+      <input id="ordSearch" placeholder="Поиск: клиент, телефон, VIN, номер заказа">
+      <div class="chips" id="ordStages"></div>
+    </div>
+
+    <form id="ordForm" class="card hidden" style="margin:18px 0 28px">
+      <h2 id="ordFormTitle" style="margin-bottom:18px">Новый заказ</h2>
+      <div class="grid">
+        <label class="f">Этап<select name="stage"></select></label>
+        <label class="f">Дата погрузки<input name="loadDate" type="date"></label>
+        <label class="f">Дата выгрузки<input name="unloadDate" type="date"></label>
+        <label class="f">Клиент *<input name="client" required placeholder="ФИО или компания"></label>
+        <label class="f">Телефон клиента<input name="phone" placeholder="+7 …"></label>
+        <label class="f">Цена<span class="row2"><input name="price" inputmode="numeric" placeholder="1500"><select name="currency"><option value="USD">$</option><option value="RUB">₽</option><option value="KGS">сом</option></select></span></label>
+        <label class="f">Откуда<input name="from" placeholder="Бишкек"></label>
+        <label class="f">Куда<input name="to" placeholder="Москва"></label>
+        <label class="f">Оплачено<input name="paid" inputmode="numeric" placeholder="0"></label>
+        <label class="f span3">Отправитель (для CMR: название/ФИО, адрес, страна)<textarea name="sender" style="min-height:64px"></textarea></label>
+        <label class="f span3">Получатель (для CMR: название/ФИО, адрес, страна)<textarea name="receiver" style="min-height:64px"></textarea></label>
+        <div class="span3">
+          <div class="label" style="margin-bottom:8px">Автомобили</div>
+          <div class="list" id="ordCars"></div>
+          <button type="button" class="btn btn--ghost btn--sm" id="ordAddCar" style="margin-top:10px">+ Добавить автомобиль</button>
+        </div>
+        <label class="f">Водитель<input name="driver" placeholder="ФИО"></label>
+        <label class="f">Телефон водителя<input name="driverPhone"></label>
+        <label class="f">Паспорт водителя<input name="driverPassport"></label>
+        <label class="f">Тягач (госномер)<input name="truck"></label>
+        <label class="f">Прицеп (госномер)<input name="trailer"></label>
+        <label class="f">Прилагаемые документы (графа 5 CMR)<input name="docsAttached" placeholder="Техпаспорт, инвойс"></label>
+        <label class="f span3">Заметки<textarea name="notes" style="min-height:70px" placeholder="Всё, что важно не забыть"></textarea></label>
+      </div>
+      <div id="ordDocsBox" class="hidden" style="margin-top:22px">
+        <div class="label" style="margin-bottom:8px">Документы заказа — хранятся закрыто, видите только вы</div>
+        <div class="list" id="ordDocs"></div>
+        <div class="docadd">
+          <select id="docKind"><option>CMR</option><option>Договор</option><option>Паспорт</option><option>Техпаспорт</option><option>Инвойс</option><option>Таможня</option><option>Фото авто</option><option>Другое</option></select>
+          <label class="btn btn--ghost btn--sm" for="docInput">+ Загрузить файлы (фото, PDF)</label>
+          <input type="file" id="docInput" multiple class="hidden" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx">
+        </div>
+        <p class="hint" style="font-size:13px">Фото уменьшаются автоматически. PDF и другие файлы — до 2,5 МБ.</p>
+      </div>
+      <div class="err" id="ordErr" style="margin-top:14px"></div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn" type="submit" id="ordSave">Сохранить заказ</button>
+        <button class="btn btn--ghost" type="button" id="ordCmr">Печать CMR</button>
+        <button class="btn btn--ghost" type="button" id="ordContract">Печать договора</button>
+        <button class="btn btn--ghost" type="button" id="ordClose">Закрыть</button>
+        <button class="btn btn--danger hidden" type="button" id="ordDel" style="margin-left:auto">Удалить заказ</button>
+      </div>
+    </form>
+    <div class="list" id="ordList"></div>
+    <p id="ordEmpty" class="hidden" style="padding:40px 0;text-align:center">Заказов пока нет. Нажмите «Новый заказ».</p>
+  </section>
+
+  <!-- РЕКВИЗИТЫ -->
+  <section class="pane hidden" id="pane-req">
+    <div class="toolbar"><div><span class="label">Подставляются в CMR и договор</span><h1>Реквизиты компании</h1>
+      <p class="hint">Заполните один раз — дальше они будут автоматически в каждом документе. С сайта их не видно.</p></div></div>
+    <form id="reqForm" class="card">
+      <div class="grid">
+        <label class="f span2">Название компании<input name="company" placeholder="ОсОО «DST‑Logistic»"></label>
+        <label class="f">ИНН<input name="inn"></label>
+        <label class="f span3">Юридический адрес<input name="address"></label>
+        <label class="f span3">Банк и счёт<input name="bank"></label>
+        <label class="f">Директор (ФИО)<input name="director"></label>
+        <label class="f">Телефон<input name="phone"></label>
+        <label class="f">Почта<input name="email"></label>
+        <label class="f">Где составляется CMR (город)<input name="cmrPlace" placeholder="Бишкек"></label>
+      </div>
+      <div class="savebar"><button class="btn" type="submit">Сохранить реквизиты</button><span class="err" id="reqErr"></span></div>
+    </form>
+  </section>
+
+  <!-- АДРЕСА -->
+  <section class="pane hidden" id="pane-offices">
+    <div class="toolbar"><div><span class="label">Блок «Адреса» внизу сайта</span><h1>Адреса офисов и стоянок</h1>
+      <p class="hint">Ссылка на Яндекс Карты делается сама по адресу.</p></div>
+      <button class="btn" id="offAdd">+ Добавить адрес</button></div>
+    <div class="list" id="offList"></div>
+    <div class="savebar"><button class="btn" id="offSave">Сохранить адреса</button><span class="err" id="offErr"></span></div>
+  </section>
+
+  <!-- ТЕКСТЫ -->
+  <section class="pane hidden" id="pane-texts">
+    <div class="toolbar"><div><span class="label">Главные тексты сайта</span><h1>Тексты и оформление</h1>
+      <p class="hint">Оставьте поле пустым — на сайте останется текст по умолчанию.</p></div></div>
+    <form id="textsForm" class="card">
+      <label class="f">Текст под заголовком на первом экране<textarea name="heroLead" maxlength="400" style="min-height:70px" placeholder="Из Бишкека — в Москву, Санкт‑Петербург и Минск…"></textarea></label>
+      <label class="f" style="margin-top:14px">«О компании»<textarea name="aboutLead" maxlength="800" placeholder="Компания «DST‑Logistic» уже более 10 лет…"></textarea></label>
+      <label class="f" style="margin-top:14px">Текст в блоке «Связаться с нами»<textarea name="contactLead" maxlength="400" style="min-height:70px" placeholder="Позвоните или напишите — подскажем по маршруту…"></textarea></label>
+      <label class="switch" style="margin-top:20px"><input type="checkbox" name="snow"> Снег на сайте (новогоднее оформление)</label>
+      <div class="savebar"><button class="btn" type="submit">Сохранить</button><span class="err" id="textsErr"></span></div>
+    </form>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="pane hidden" id="pane-reviews">
+    <div class="toolbar"><div><span class="label">Блок «Отзывы» на сайте</span><h1>Отзывы клиентов</h1>
+      <p class="hint">Блок появится на сайте, когда добавите хотя бы один отзыв.</p></div>
+      <button class="btn" id="revAdd">+ Добавить отзыв</button></div>
+    <div class="list" id="revList"></div>
+    <div class="savebar"><button class="btn" id="revSave">Сохранить отзывы</button><span class="err" id="revErr"></span></div>
+  </section>
+
+  <!-- ВОПРОСЫ -->
+  <section class="pane hidden" id="pane-faq">
+    <div class="toolbar"><div><span class="label">Блок «Частые вопросы» на сайте</span><h1>Вопросы и ответы</h1>
+      <p class="hint">Например: «Сколько едет машина до Москвы?», «Какие документы нужны?». Блок появится на сайте, когда добавите хотя бы один вопрос.</p></div>
+      <button class="btn" id="faqAdd">+ Добавить вопрос</button></div>
+    <div class="list" id="faqList"></div>
+    <div class="savebar"><button class="btn" id="faqSave">Сохранить вопросы</button><span class="err" id="faqErr"></span></div>
+  </section>
+
+  <section class="pane hidden" id="pane-cars">
   <div class="toolbar">
     <div><span class="label">Авто в наличии</span><h1 id="countTitle">Машины</h1></div>
     <button class="btn" id="newBtn">+ Добавить машину</button>
@@ -263,7 +434,7 @@ $('#loginForm').onsubmit = async e => {
   try {
     const r = await api('/api/login', { method: 'POST', body: JSON.stringify({ login: f.login.value.trim(), password: f.password.value }) });
     token = r.token; try { localStorage.setItem('avtovoz_token', token); } catch {}
-    f.reset(); show('app'); load(); loadSite(); restoreTab();
+    f.reset(); show('app'); load(); loadSite(); window.dispatchEvent(new Event('cab:login')); restoreTab();
   } catch (err) {
     $('#loginErr').textContent = err.message === 'Failed to fetch' ? 'Нет связи с сервером. Проверьте интернет.' : err.message;
   } finally { btn.disabled = false; }
@@ -390,8 +561,17 @@ $('#carForm').onsubmit = async e => {
 
 
 // ---------- вкладки ----------
+function setGroup(g) {
+  document.querySelectorAll('#seg [data-g]').forEach(x => x.classList.toggle('on', x.dataset.g === g));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('hidden', t.dataset.g !== g));
+}
+$('#seg').onclick = e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  setGroup(b.dataset.g); document.querySelector(`.tab[data-g="${b.dataset.g}"]`).click();
+};
 $('#tabs').onclick = e => {
   const b = e.target.closest('[data-tab]'); if (!b) return;
+  setGroup(b.dataset.g);
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === b));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('hidden', p.id !== 'pane-' + b.dataset.tab));
   try { sessionStorage.setItem('avtovoz_tab', b.dataset.tab); } catch {}
@@ -505,8 +685,10 @@ $('#annForm').onsubmit = async e => {
   btn.disabled = false;
 };
 
+window.CAB = { api, toast, esc, authed: () => !!token };
 if (token) { show('app'); load(); loadSite(); restoreTab(); } else show('login');
 })();
 </script>
+<script src="work.js"></script>
 </body>
 </html>
