@@ -64,7 +64,7 @@ const $$chips = () => document.querySelectorAll('#ordStages .chip').forEach(c =>
 $('#ordSearch').oninput = renderOrders;
 
 async function loadOrders() {
-  try { orders = (await api('/api/orders')).orders; renderOrders(); } catch (e) { toast(e.message); }
+  try { orders = (await api('/api/orders')).orders; renderOrders(); fillAc(); } catch (e) { toast(e.message); }
   try { settings = await api('/api/settings'); fillReq(); } catch {}
 }
 function renderOrders() {
@@ -91,6 +91,27 @@ function renderOrders() {
 }
 $('#ordList').onclick = e => { const r = e.target.closest('[data-id]'); if (r) openOrder(orders.find(o => o.id === r.dataset.id)); };
 
+// подсказки из прошлых заказов: постоянные клиенты, водители, тягачи
+const AC = {
+  client: { el: '#acClient', copy: ['phone', 'sender', 'receiver'] },
+  driver: { el: '#acDriver', copy: ['driverPhone', 'driverPassport', 'truck', 'trailer'] },
+  truck: { el: '#acTruck', copy: ['trailer'] },
+  trailer: { el: '#acTrailer', copy: [] },
+};
+function fillAc() {
+  for (const [k, a] of Object.entries(AC)) {
+    const seen = new Set();
+    $(a.el).innerHTML = orders.map(o => (o[k] || '').trim()).filter(v => v && !seen.has(v.toLowerCase()) && seen.add(v.toLowerCase())).map(v => `<option value="${esc(v)}">`).join('');
+  }
+}
+for (const [k, a] of Object.entries(AC)) {
+  $('#ordForm')[k].addEventListener('change', e => {
+    const v = e.target.value.trim().toLowerCase(); if (!v) return;
+    const prev = orders.find(o => (o[k] || '').trim().toLowerCase() === v); if (!prev) return;
+    const f = $('#ordForm');
+    for (const c of a.copy) if (!f[c].value && prev[c]) f[c].value = prev[c];
+  });
+}
 function openOrder(o, preset) {
   ord = o; const f = $('#ordForm'); f.reset();
   const src = o || preset || {};
@@ -135,6 +156,7 @@ $('#ordForm').onsubmit = async e => {
     const r = ord ? await api('/api/orders/' + ord.id, { method: 'PUT', body }) : await api('/api/orders', { method: 'POST', body });
     const i = orders.findIndex(x => x.id === r.order.id);
     if (i === -1) orders.unshift(r.order); else orders[i] = r.order;
+    fillAc();
     toast(ord ? 'Заказ сохранён' : `Заказ №${r.order.no} создан — теперь можно загрузить документы`);
     renderOrders(); openOrder(r.order);
   } catch (err) { fail('#ordErr', err); } finally { btn.disabled = false; }

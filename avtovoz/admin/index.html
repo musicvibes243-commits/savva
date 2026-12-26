@@ -204,7 +204,7 @@ textarea{min-height:110px;resize:vertical}
   <!-- ЗАКАЗЫ -->
   <section class="pane hidden" id="pane-orders">
     <div class="toolbar"><div><span class="label">Учёт перевозок</span><h1 id="ordTitle">Заказы</h1>
-      <p class="hint">Клиент, машины с VIN, водитель, оплата и этап доставки — всё в одном месте. Внутри заказа можно хранить документы (фото и PDF) и распечатать заполненный CMR и договор.</p></div>
+      <p class="hint">Клиент, машины с VIN, водитель, оплата и этап доставки — всё в одном месте. Постоянные клиенты, водители и тягачи подсказываются сами: начните печатать имя. Внутри заказа можно хранить документы (фото и PDF) и распечатать заполненный CMR и договор.</p></div>
       <button class="btn" id="ordNew">+ Новый заказ</button></div>
     <div class="ordbar">
       <input id="ordSearch" placeholder="Поиск: клиент, телефон, VIN, номер заказа">
@@ -217,7 +217,7 @@ textarea{min-height:110px;resize:vertical}
         <label class="f">Этап<select name="stage"></select></label>
         <label class="f">Дата погрузки<input name="loadDate" type="date"></label>
         <label class="f">Дата выгрузки<input name="unloadDate" type="date"></label>
-        <label class="f">Клиент *<input name="client" required placeholder="ФИО или компания"></label>
+        <label class="f">Клиент *<input name="client" required list="acClient" autocomplete="off" placeholder="ФИО или компания"><datalist id="acClient"></datalist></label>
         <label class="f">Телефон клиента<input name="phone" placeholder="+7 …"></label>
         <label class="f">Цена<span class="row2"><input name="price" inputmode="numeric" placeholder="1500"><select name="currency"><option value="USD">$</option><option value="RUB">₽</option><option value="KGS">сом</option></select></span></label>
         <label class="f">Откуда<input name="from" placeholder="Бишкек"></label>
@@ -230,11 +230,11 @@ textarea{min-height:110px;resize:vertical}
           <div class="list" id="ordCars"></div>
           <button type="button" class="btn btn--ghost btn--sm" id="ordAddCar" style="margin-top:10px">+ Добавить автомобиль</button>
         </div>
-        <label class="f">Водитель<input name="driver" placeholder="ФИО"></label>
+        <label class="f">Водитель<input name="driver" list="acDriver" autocomplete="off" placeholder="ФИО"><datalist id="acDriver"></datalist></label>
         <label class="f">Телефон водителя<input name="driverPhone"></label>
         <label class="f">Паспорт водителя<input name="driverPassport"></label>
-        <label class="f">Тягач (госномер)<input name="truck"></label>
-        <label class="f">Прицеп (госномер)<input name="trailer"></label>
+        <label class="f">Тягач (госномер)<input name="truck" list="acTruck" autocomplete="off"><datalist id="acTruck"></datalist></label>
+        <label class="f">Прицеп (госномер)<input name="trailer" list="acTrailer" autocomplete="off"><datalist id="acTrailer"></datalist></label>
         <label class="f">Прилагаемые документы (графа 5 CMR)<input name="docsAttached" placeholder="Техпаспорт, инвойс"></label>
         <label class="f span3">Заметки<textarea name="notes" style="min-height:70px" placeholder="Всё, что важно не забыть"></textarea></label>
       </div>
