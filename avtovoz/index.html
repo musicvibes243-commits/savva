@@ -959,7 +959,7 @@ $$('.rv, [data-split], [data-chars], .step, #map, #truckWrap, .film').forEach(n 
 function countUp(n) {
   if (n._done) return; n._done = true;
   const to = +n.dataset.count, suf = n.dataset.suffix || '', dur = reduce ? 0 : 2000, t0 = performance.now();
-  const f = t => { const p = dur ? Math.min(1, (t - t0) / dur) : 1; n.textContent = (n.dataset.prefix || '') + Math.round(to * (1 - Math.pow(1 - p, 4))) + suf; if (p < 1) requestAnimationFrame(f); };
+  const f = t => { const p = dur ? Math.max(0, Math.min(1, (t - t0) / dur)) : 1; n.textContent = (n.dataset.prefix || '') + Math.round(to * (1 - Math.pow(1 - p, 4))) + suf; if (p < 1) requestAnimationFrame(f); };
   requestAnimationFrame(f);
 }
 
