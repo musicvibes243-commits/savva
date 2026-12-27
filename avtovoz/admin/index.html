@@ -428,7 +428,7 @@ function toast(msg) {
 async function api(path, opts = {}) {
   const res = await fetch(window.AVTOVOZ_URL(path), {
     ...opts,
-    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+    headers: { 'Content-Type': 'application/json', ...(token ? { 'X-Avtovoz-Token': token } : {}) },
   });
   let data = {};
   try { data = await res.json(); } catch {}
@@ -445,7 +445,7 @@ function show(view) {
 }
 
 function logout() {
-  if (token) fetch(window.AVTOVOZ_URL('/api/logout'), { method: 'POST', headers: { Authorization: 'Bearer ' + token } }).catch(() => {});
+  if (token) fetch(window.AVTOVOZ_URL('/api/logout'), { method: 'POST', headers: { 'X-Avtovoz-Token': token } }).catch(() => {});
   token = null; try { localStorage.removeItem('avtovoz_token'); } catch {}
   show('login');
 }

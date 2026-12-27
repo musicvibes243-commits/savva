@@ -179,7 +179,7 @@ function renderDocs() {
     </div>`).join('') : '<p class="meta" style="font-size:14px">Документов пока нет.</p>';
 }
 async function fetchDoc(x) {
-  const res = await fetch(window.AVTOVOZ_URL(`/api/docs/${ord.id}/${x.id}`), { headers: { Authorization: 'Bearer ' + localStorage.getItem('avtovoz_token') } });
+  const res = await fetch(window.AVTOVOZ_URL(`/api/docs/${ord.id}/${x.id}`), { headers: { 'X-Avtovoz-Token': localStorage.getItem('avtovoz_token') } });
   if (!res.ok) throw new Error('Не удалось открыть файл');
   return res.blob();
 }

@@ -129,7 +129,9 @@ const KEY = crypto.createHash('sha256').update('dst|' + ADMIN_LOGIN + '|' + ADMI
 const sign = s => crypto.createHmac('sha256', KEY).update(s).digest('hex');
 function newToken() { const exp = String(Date.now() + SESSION_DAYS * 864e5); return exp + '.' + sign(exp); }
 function isAuthed(headers) {
-  const m = /^Bearer (\d+)\.([a-f0-9]{64})$/.exec(headers.authorization || headers.Authorization || '');
+  const hv = n => { for (const k in headers) if (k.toLowerCase() === n) return headers[k]; return ''; };
+  const raw = hv('x-avtovoz-token') ? 'Bearer ' + hv('x-avtovoz-token') : hv('authorization');
+  const m = /^Bearer (\d+)\.([a-f0-9]{64})$/.exec(raw || '');
   if (!m || Number(m[1]) < Date.now()) return false;
   return crypto.timingSafeEqual(Buffer.from(sign(m[1])), Buffer.from(m[2]));
 }
@@ -309,7 +311,7 @@ module.exports.handler = async (event, context) => {
   const out = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
   if (origin && ORIGINS.includes(origin)) Object.assign(out, {
     'Access-Control-Allow-Origin': origin, Vary: 'Origin', 'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
-    'Access-Control-Allow-Headers': 'Authorization,Content-Type', 'Access-Control-Max-Age': '86400' });
+    'Access-Control-Allow-Headers': 'Authorization,Content-Type,X-Avtovoz-Token', 'Access-Control-Max-Age': '86400' });
   const reply = (status, data) => ({ statusCode: status, headers: out, body: JSON.stringify(data) });
   const method = event.httpMethod || 'GET';
   if (method === 'OPTIONS') return { statusCode: 204, headers: out, body: '' };
